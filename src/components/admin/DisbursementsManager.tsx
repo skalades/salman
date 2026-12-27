@@ -10,6 +10,7 @@ import {
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { Modal } from "@/components/shared/Modal";
 import { formatIndonesianDate, formatRupiah } from "@/lib/format";
+import { withBasePath } from "@/lib/paths";
 import type { DisbursementRecord } from "@/lib/types";
 
 interface DisbursementsManagerProps {
@@ -52,7 +53,7 @@ export function DisbursementsManager({
       formData.append("notes", notes);
       if (receiptFile) formData.append("receiptFile", receiptFile);
 
-      const response = await fetch("/api/admin/disbursements", {
+      const response = await fetch(withBasePath("/api/admin/disbursements"), {
         method: "POST",
         body: formData,
       });
@@ -80,7 +81,7 @@ export function DisbursementsManager({
     setDeleting(true);
     setError("");
     try {
-      const response = await fetch(`/api/admin/disbursements/${deleteTarget.id}`, {
+      const response = await fetch(withBasePath(`/api/admin/disbursements/${deleteTarget.id}`), {
         method: "DELETE",
       });
       if (!response.ok) {
@@ -411,7 +412,7 @@ export function DisbursementsManager({
             </p>
             {receiptPreview.receiptUrl.endsWith(".pdf") ? (
               <a
-                href={receiptPreview.receiptUrl}
+                href={withBasePath(receiptPreview.receiptUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--brand-primary)] px-4 text-sm font-semibold text-[var(--brand-on-primary)]"
@@ -421,7 +422,7 @@ export function DisbursementsManager({
               </a>
             ) : (
               <img
-                src={receiptPreview.receiptUrl}
+                src={withBasePath(receiptPreview.receiptUrl)}
                 alt={`Nota ${receiptPreview.title}`}
                 className="w-full rounded-xl border border-[var(--border-subtle)] object-contain"
               />

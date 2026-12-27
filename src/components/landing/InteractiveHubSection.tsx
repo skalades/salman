@@ -25,6 +25,7 @@ import {
 } from "@/components/shared/InteractiveMotion";
 import { Modal } from "@/components/shared/Modal";
 import { DonationStatusBadge, MilestoneStatusBadge } from "@/components/shared/StatusBadge";
+import { withBasePath } from "@/lib/paths";
 import {
   DONATION_TYPE_LABELS,
   DONOR_CATEGORY_LABELS,
@@ -271,7 +272,9 @@ export function InteractiveHubSection({
     setTrackError("");
     setTrackResult(null);
     try {
-      const response = await fetch(`/api/donations/track?code=${encodeURIComponent(cleaned)}`);
+      const response = await fetch(
+        withBasePath(`/api/donations/track?code=${encodeURIComponent(cleaned)}`)
+      );
       const data = (await response.json()) as { donation?: TrackedDonation; error?: string };
       if (!response.ok || !data.donation) {
         throw new Error(data.error || "Kode donasi tidak ditemukan.");
@@ -413,7 +416,7 @@ export function InteractiveHubSection({
                       </h3>
                       {activeMilestone.photoUrl && (
                         <img
-                          src={activeMilestone.photoUrl}
+                          src={withBasePath(activeMilestone.photoUrl)}
                           alt={`Dokumentasi ${activeMilestone.title}`}
                           width={640}
                           height={360}
@@ -1099,7 +1102,7 @@ export function InteractiveHubSection({
             </p>
             {receiptPreview.receiptUrl.endsWith(".pdf") ? (
               <a
-                href={receiptPreview.receiptUrl}
+                href={withBasePath(receiptPreview.receiptUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--brand-primary)] px-4 text-sm font-semibold text-[var(--brand-on-primary)]"
@@ -1109,7 +1112,7 @@ export function InteractiveHubSection({
               </a>
             ) : (
               <img
-                src={receiptPreview.receiptUrl}
+                src={withBasePath(receiptPreview.receiptUrl)}
                 alt={`Nota ${receiptPreview.title}`}
                 className="w-full rounded-xl border border-[var(--border-subtle)] object-contain"
               />

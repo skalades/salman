@@ -17,6 +17,7 @@ import { BrandLogo, DEFAULT_LOGO_URL } from "@/components/shared/BrandLogo";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { ToastBanner, type ToastMessage } from "@/components/shared/Toast";
 import { formatRupiah } from "@/lib/format";
+import { withBasePath } from "@/lib/paths";
 import { DisbursementsManager } from "./DisbursementsManager";
 import { DonationsManager } from "./DonationsManager";
 import { MilestonesManager } from "./MilestonesManager";
@@ -132,11 +133,11 @@ export function AdminApp() {
     setBundleError("");
     try {
       const [donRes, disbRes, msRes, pkgRes, setRes] = await Promise.all([
-        fetch("/api/admin/donations", { cache: "no-store" }),
-        fetch("/api/admin/disbursements", { cache: "no-store" }),
-        fetch("/api/admin/milestones", { cache: "no-store" }),
-        fetch("/api/admin/packages", { cache: "no-store" }),
-        fetch("/api/admin/settings", { cache: "no-store" }),
+        fetch(withBasePath("/api/admin/donations"), { cache: "no-store" }),
+        fetch(withBasePath("/api/admin/disbursements"), { cache: "no-store" }),
+        fetch(withBasePath("/api/admin/milestones"), { cache: "no-store" }),
+        fetch(withBasePath("/api/admin/packages"), { cache: "no-store" }),
+        fetch(withBasePath("/api/admin/settings"), { cache: "no-store" }),
       ]);
 
       if ([donRes, disbRes, msRes, pkgRes, setRes].some((r) => r.status === 401)) {
@@ -173,7 +174,7 @@ export function AdminApp() {
 
   const checkSession = useCallback(async () => {
     try {
-      const response = await fetch("/api/admin/session", { cache: "no-store" });
+      const response = await fetch(withBasePath("/api/admin/session"), { cache: "no-store" });
       const data = (await response.json()) as AdminSessionState;
       setSession(data);
       if (data.authenticated && !data.user?.mustChangePassword) {
@@ -193,7 +194,7 @@ export function AdminApp() {
     setLoggingIn(true);
     setLoginError("");
     try {
-      const response = await fetch("/api/admin/login", {
+      const response = await fetch(withBasePath("/api/admin/login"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password }),
@@ -228,7 +229,7 @@ export function AdminApp() {
 
     setSavingForcePw(true);
     try {
-      const response = await fetch("/api/admin/session", {
+      const response = await fetch(withBasePath("/api/admin/session"), {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -253,7 +254,7 @@ export function AdminApp() {
   }
 
   async function handleLogout() {
-    await fetch("/api/admin/logout", { method: "POST" });
+    await fetch(withBasePath("/api/admin/logout"), { method: "POST" });
     setSession({ authenticated: false });
     setBundle(null);
   }

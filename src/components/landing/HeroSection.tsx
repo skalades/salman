@@ -7,6 +7,7 @@ import {
 } from "@/components/icons/ArchitecturalIcons";
 import { AnimatedNumber, TiltShowcase } from "@/components/shared/InteractiveMotion";
 import { formatRupiah } from "@/lib/format";
+import { withBasePath } from "@/lib/paths";
 import type { CampaignSettings, CampaignTotals } from "@/lib/types";
 import type { HubTabId } from "./InteractiveHubSection";
 
@@ -48,7 +49,7 @@ export function HeroSection({
     ? Math.min(100, Math.round((totals.verifiedTotal / (settings.targetAmount as number)) * 100))
     : null;
 
-  const heroSrc = settings.heroImageUrl || "/images/as-salman-hero.jpg";
+  const heroSrc = withBasePath(settings.heroImageUrl || "/images/as-salman-hero.jpg");
   const heroAlt = settings.heroImageUrl
     ? `Dokumentasi pembangunan ${settings.mosqueName} ${settings.schoolName}`
     : `Visualisasi konsep arsitektur ${settings.mosqueName} ${settings.schoolName}`;

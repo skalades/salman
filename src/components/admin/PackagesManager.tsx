@@ -5,6 +5,7 @@ import { EditPenIcon, PlusIcon, TrashIcon } from "@/components/icons/Architectur
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { Modal } from "@/components/shared/Modal";
 import { formatRupiah } from "@/lib/format";
+import { withBasePath } from "@/lib/paths";
 import type { WakafPackage } from "@/lib/types";
 
 interface PackagesManagerProps {
@@ -65,7 +66,9 @@ export function PackagesManager({ packages, onRefresh, onNotify }: PackagesManag
         sortOrder: editingId ? 0 : packages.length + 1,
         isActive,
       };
-      const url = editingId ? `/api/admin/packages/${editingId}` : "/api/admin/packages";
+      const url = withBasePath(
+        editingId ? `/api/admin/packages/${editingId}` : "/api/admin/packages"
+      );
       const method = editingId ? "PATCH" : "POST";
 
       const response = await fetch(url, {
@@ -91,7 +94,7 @@ export function PackagesManager({ packages, onRefresh, onNotify }: PackagesManag
     setDeleting(true);
     setError("");
     try {
-      const response = await fetch(`/api/admin/packages/${deleteTarget.id}`, { method: "DELETE" });
+      const response = await fetch(withBasePath(`/api/admin/packages/${deleteTarget.id}`), { method: "DELETE" });
       if (!response.ok) throw new Error("Gagal menghapus paket wakaf.");
       setDeleteTarget(null);
       onNotify?.("Paket wakaf dihapus.");

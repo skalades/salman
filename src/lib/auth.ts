@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { getAdminSigningSecret, getDb } from "./db";
+import { BASE_PATH } from "./paths";
 
 export const SESSION_COOKIE_NAME = "assalman_panitia_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 12;
@@ -58,7 +59,7 @@ export function setSessionCookie(response: NextResponse, token: string): void {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
-    path: "/",
+    path: BASE_PATH || "/",
     maxAge: SESSION_TTL_SECONDS,
   });
 }
@@ -68,7 +69,7 @@ export function clearSessionCookie(response: NextResponse): void {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
-    path: "/",
+    path: BASE_PATH || "/",
     maxAge: 0,
   });
 }

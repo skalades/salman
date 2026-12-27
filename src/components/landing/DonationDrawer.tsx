@@ -23,6 +23,7 @@ import {
   formatUniqueCode,
   splitRupiahForUniqueCode,
 } from "@/lib/format";
+import { withBasePath } from "@/lib/paths";
 import type {
   CampaignSettings,
   DonationPrefill,
@@ -101,7 +102,7 @@ export function DonationDrawer({
     setErrorMessage("");
     setFieldErrors({});
     let active = true;
-    fetch("/api/donations/next-code", { cache: "no-store" })
+    fetch(withBasePath("/api/donations/next-code"), { cache: "no-store" })
       .then((res) => res.json())
       .then((data: { nextUniqueCode?: number }) => {
         if (active && typeof data.nextUniqueCode === "number" && data.nextUniqueCode >= 1) {
@@ -240,7 +241,7 @@ export function DonationDrawer({
       formData.append("prayerMessage", prayerMessage.trim());
       if (proofFile) formData.append("proofFile", proofFile);
 
-      const response = await fetch("/api/donations", {
+      const response = await fetch(withBasePath("/api/donations"), {
         method: "POST",
         body: formData,
       });
@@ -551,7 +552,7 @@ export function DonationDrawer({
                 ) : hasQris ? (
                   <div className="mt-3 flex flex-col items-center rounded-xl border border-[var(--border-subtle)] bg-white p-3">
                     <img
-                      src={settings.qrisImageUrl}
+                      src={withBasePath(settings.qrisImageUrl)}
                       alt={`QRIS resmi ${settings.mosqueName}`}
                       width={220}
                       height={220}

@@ -9,6 +9,7 @@ import {
   UploadSheetIcon,
 } from "@/components/icons/ArchitecturalIcons";
 import { SlidingTabs } from "@/components/shared/InteractiveMotion";
+import { withBasePath } from "@/lib/paths";
 import type { CampaignSettings } from "@/lib/types";
 
 type SettingsSubTab = "rekening" | "identitas" | "visual" | "keamanan";
@@ -76,7 +77,7 @@ export function SettingsManager({
       if (heroFile) formData.append("heroFile", heroFile);
       if (logoFile) formData.append("logoFile", logoFile);
 
-      const response = await fetch("/api/admin/settings", {
+      const response = await fetch(withBasePath("/api/admin/settings"), {
         method: "PATCH",
         body: formData,
       });
@@ -100,7 +101,7 @@ export function SettingsManager({
     setSavingPw(true);
     setPwError("");
     try {
-      const response = await fetch("/api/admin/session", {
+      const response = await fetch(withBasePath("/api/admin/session"), {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ currentPassword, newPassword }),
@@ -351,7 +352,7 @@ export function SettingsManager({
                     <div className="flex min-w-0 flex-1 items-center gap-3">
                       {entry.existing && (
                         <img
-                          src={entry.existing}
+                          src={withBasePath(entry.existing)}
                           alt={entry.label}
                           width={44}
                           height={44}

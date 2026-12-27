@@ -1,5 +1,14 @@
 import type { NextConfig } from "next";
 
+function normalizeBasePath(raw: string | undefined): string {
+  const trimmed = (raw ?? "").trim();
+  if (!trimmed || trimmed === "/") return "";
+  const withLeading = trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+  return withLeading.replace(/\/+$/, "");
+}
+
+const basePath = normalizeBasePath(process.env.NEXT_PUBLIC_BASE_PATH);
+
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
@@ -17,6 +26,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  basePath: basePath || undefined,
   poweredByHeader: false,
   output: process.env.NEXT_OUTPUT_STANDALONE === "true" ? "standalone" : undefined,
   serverExternalPackages: ["node:sqlite"],

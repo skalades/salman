@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Newsreader, Plus_Jakarta_Sans } from "next/font/google";
+import { getPublicSiteBaseUrl, withBasePath } from "@/lib/paths";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -34,7 +35,7 @@ export const viewport: Viewport = {
 };
 
 function getSiteUrl(): URL {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3005";
+  const raw = getPublicSiteBaseUrl();
   try {
     return new URL(raw);
   } catch {
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/as-salman-hero.jpg",
+        url: withBasePath("/images/as-salman-hero.jpg"),
         width: 1200,
         height: 630,
         alt: "Masjid As-Salman SMKN 2 Garut",
@@ -67,11 +68,11 @@ export const metadata: Metadata = {
     title: "Masjid As-Salman SMKN 2 Garut — Portal Donasi & Transparansi Pembangunan",
     description:
       "Portal resmi pengumpulan donasi, kalkulator wakaf material RAB, dan laporan transparansi pembangunan Masjid As-Salman SMKN 2 Garut.",
-    images: ["/images/as-salman-hero.jpg"],
+    images: [withBasePath("/images/as-salman-hero.jpg")],
   },
   icons: {
-    icon: "/images/logo-smkn2-garut.png",
-    apple: "/images/logo-smkn2-garut.png",
+    icon: withBasePath("/images/logo-smkn2-garut.png"),
+    apple: withBasePath("/images/logo-smkn2-garut.png"),
   },
 };
 

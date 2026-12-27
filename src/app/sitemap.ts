@@ -1,10 +1,8 @@
 import type { MetadataRoute } from "next";
+import { getPublicSiteBaseUrl } from "@/lib/paths";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3005").replace(
-    /\/+$/,
-    ""
-  );
+  const siteUrl = getPublicSiteBaseUrl();
   return [
     {
       url: `${siteUrl}/`,

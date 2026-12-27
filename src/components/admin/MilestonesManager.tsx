@@ -11,6 +11,7 @@ import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { Modal } from "@/components/shared/Modal";
 import { MilestoneStatusBadge } from "@/components/shared/StatusBadge";
 import { formatRupiah } from "@/lib/format";
+import { withBasePath } from "@/lib/paths";
 import type { ConstructionMilestone, MilestoneStatus } from "@/lib/types";
 
 interface MilestonesManagerProps {
@@ -80,7 +81,9 @@ export function MilestonesManager({
       formData.append("sortOrder", sortOrder);
       if (photoFile) formData.append("photoFile", photoFile);
 
-      const url = editingId ? `/api/admin/milestones/${editingId}` : "/api/admin/milestones";
+      const url = withBasePath(
+        editingId ? `/api/admin/milestones/${editingId}` : "/api/admin/milestones"
+      );
       const method = editingId ? "PATCH" : "POST";
 
       const response = await fetch(url, { method, body: formData });
@@ -102,7 +105,7 @@ export function MilestonesManager({
     setDeleting(true);
     setError("");
     try {
-      const response = await fetch(`/api/admin/milestones/${deleteTarget.id}`, {
+      const response = await fetch(withBasePath(`/api/admin/milestones/${deleteTarget.id}`), {
         method: "DELETE",
       });
       if (!response.ok) throw new Error("Gagal menghapus tahap pembangunan.");

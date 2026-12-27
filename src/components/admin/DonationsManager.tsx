@@ -20,6 +20,7 @@ import {
   formatUniqueCode,
   triggerCsvDownload,
 } from "@/lib/format";
+import { withBasePath } from "@/lib/paths";
 import type {
   CampaignTotals,
   DonationRecord,
@@ -81,7 +82,7 @@ export function DonationsManager({
     setBusyId(id);
     setErrorMsg("");
     try {
-      const response = await fetch(`/api/admin/donations/${id}`, {
+      const response = await fetch(withBasePath(`/api/admin/donations/${id}`), {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status, adminNote: note }),
@@ -104,7 +105,7 @@ export function DonationsManager({
     setBusyId(id);
     setErrorMsg("");
     try {
-      const response = await fetch(`/api/admin/donations/${id}`, { method: "DELETE" });
+      const response = await fetch(withBasePath(`/api/admin/donations/${id}`), { method: "DELETE" });
       if (!response.ok) {
         const data = (await response.json()) as { error?: string };
         throw new Error(data.error || "Gagal menghapus catatan.");
@@ -125,7 +126,7 @@ export function DonationsManager({
     setErrorMsg("");
     setSavingManual(true);
     try {
-      const response = await fetch("/api/admin/donations", {
+      const response = await fetch(withBasePath("/api/admin/donations"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -502,7 +503,7 @@ export function DonationsManager({
               {selected.proofUrl ? (
                 selected.proofUrl.endsWith(".pdf") ? (
                   <a
-                    href={selected.proofUrl}
+                    href={withBasePath(selected.proofUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-2 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--border-default)] bg-[var(--bg-ground)] px-4 text-sm font-semibold text-[var(--brand-primary)]"
@@ -512,7 +513,7 @@ export function DonationsManager({
                   </a>
                 ) : (
                   <img
-                    src={selected.proofUrl}
+                    src={withBasePath(selected.proofUrl)}
                     alt={`Bukti transfer ${selected.code}`}
                     width={640}
                     height={420}

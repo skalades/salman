@@ -2,6 +2,7 @@
 
 import React, { useCallback, useState } from "react";
 import { ToastBanner, type ToastMessage } from "@/components/shared/Toast";
+import { withBasePath } from "@/lib/paths";
 import { DonationDrawer } from "./DonationDrawer";
 import { Footer } from "./Footer";
 import { HeroSection } from "./HeroSection";
@@ -37,7 +38,7 @@ export function LandingShell({ initialData }: LandingShellProps) {
     setLoadingOverview(true);
     setLoadError("");
     try {
-      const response = await fetch("/api/public/overview", { cache: "no-store" });
+      const response = await fetch(withBasePath("/api/public/overview"), { cache: "no-store" });
       if (!response.ok) {
         throw new Error("Server belum merespons data terbaru.");
       }

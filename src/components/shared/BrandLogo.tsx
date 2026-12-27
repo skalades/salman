@@ -1,5 +1,6 @@
 import React from "react";
 import { MosqueArchIcon } from "@/components/icons/ArchitecturalIcons";
+import { withBasePath } from "@/lib/paths";
 
 export const DEFAULT_LOGO_URL = "/images/logo-smkn2-garut.png";
 
@@ -29,7 +30,7 @@ export function BrandLogo({
   className = "",
 }: BrandLogoProps) {
   const { containerClass, px, iconSize } = SIZE_CONFIG[size];
-  const resolvedUrl = logoUrl?.trim();
+  const resolvedUrl = logoUrl?.trim() ? withBasePath(logoUrl.trim()) : "";
 
   if (resolvedUrl) {
     return (
