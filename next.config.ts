@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { NextConfig } from "next";
 
 function normalizeBasePath(raw: string | undefined): string {
@@ -7,7 +9,34 @@ function normalizeBasePath(raw: string | undefined): string {
   return withLeading.replace(/\/+$/, "");
 }
 
-const basePath = normalizeBasePath(process.env.NEXT_PUBLIC_BASE_PATH);
+function readEnvValueFromFiles(key: string): string | undefined {
+  for (const filename of [".env.local", ".env"]) {
+    const filePath = path.join(process.cwd(), filename);
+    if (!fs.existsSync(filePath)) continue;
+    try {
+      const content = fs.readFileSync(filePath, "utf8");
+      for (const line of content.split(/\r?\n/)) {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith("#")) continue;
+        const eqIndex = trimmed.indexOf("=");
+        if (eqIndex <= 0) continue;
+        const entryKey = trimmed.slice(0, eqIndex).trim();
+        if (entryKey !== key) continue;
+        return trimmed
+          .slice(eqIndex + 1)
+          .trim()
+          .replace(/^(['"])(.*)\1$/, "$2");
+      }
+    } catch {
+      // Ignore unreadable env files; fall through to process.env.
+    }
+  }
+  return undefined;
+}
+
+const basePath = normalizeBasePath(
+  process.env.NEXT_PUBLIC_BASE_PATH ?? readEnvValueFromFiles("NEXT_PUBLIC_BASE_PATH")
+);
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },

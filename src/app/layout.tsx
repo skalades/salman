@@ -34,17 +34,17 @@ export const viewport: Viewport = {
   ],
 };
 
-function getSiteUrl(): URL {
+function getSiteOrigin(): URL {
   const raw = getPublicSiteBaseUrl();
   try {
-    return new URL(raw);
+    return new URL(new URL(raw).origin);
   } catch {
     return new URL("http://localhost:3005");
   }
 }
 
 export const metadata: Metadata = {
-  metadataBase: getSiteUrl(),
+  metadataBase: getSiteOrigin(),
   title: "Masjid As-Salman SMKN 2 Garut — Portal Donasi & Transparansi Pembangunan",
   description:
     "Portal resmi pengumpulan donasi, kalkulator wakaf material RAB, patungan kelas, dan laporan transparansi kas pembangunan Masjid As-Salman SMKN 2 Garut.",
