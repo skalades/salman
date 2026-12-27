@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Sketsa elevasi arsitektural sementara Masjid As-Salman SMKN 2 Garut">
+  <rect width="800" height="600" fill="#EFE8DC"/>
+  <rect x="28" y="28" width="744" height="544" fill="#F7F3EC" stroke="#0F3D2E" stroke-width="1.5"/>
+  <rect x="38" y="38" width="724" height="524" fill="none" stroke="#B6A892" stroke-width="1"/>
+
+  <line x1="88" y1="478" x2="712" y2="478" stroke="#0F3D2E" stroke-width="2"/>
+  <line x1="112" y1="490" x2="688" y2="490" stroke="#7A4F0B" stroke-width="1"/>
+
+  <path d="M 190 478 L 190 300 L 610 300 L 610 478" fill="#FFFDF9" stroke="#0F3D2E" stroke-width="2"/>
+
+  <path d="M 164 300 L 636 300 L 624 282 L 176 282 Z" fill="#EFE8DC" stroke="#0F3D2E" stroke-width="1.75"/>
+
+  <path d="M 276 282 C 276 186, 336 142, 400 116 C 464 142, 524 186, 524 282 Z" fill="#FFFDF9" stroke="#0F3D2E" stroke-width="2"/>
+  <path d="M 304 282 C 304 204, 348 164, 400 142 C 452 164, 496 204, 496 282" fill="none" stroke="#7A4F0B" stroke-width="1.25" stroke-dasharray="5 4"/>
+  <line x1="400" y1="116" x2="400" y2="82" stroke="#7A4F0B" stroke-width="2"/>
+  <circle cx="400" cy="76" r="6" fill="none" stroke="#7A4F0B" stroke-width="2"/>
+
+  <path d="M 332 478 L 332 368 C 332 332, 366 312, 400 298 C 434 312, 468 332, 468 368 L 468 478 Z" fill="#EFE8DC" stroke="#0F3D2E" stroke-width="2"/>
+  <path d="M 352 478 L 352 374 C 352 346, 376 330, 400 320 C 424 330, 448 346, 448 374 L 448 478" fill="#FFFDF9" stroke="#7A4F0B" stroke-width="1.5"/>
+
+  <path d="M 224 478 L 224 374 C 224 352, 240 340, 258 332 C 276 340, 292 352, 292 374 L 292 478 Z" fill="#EFE8DC" stroke="#0F3D2E" stroke-width="1.5"/>
+  <path d="M 508 478 L 508 374 C 508 352, 524 340, 542 332 C 560 340, 576 352, 576 374 L 576 478 Z" fill="#EFE8DC" stroke="#0F3D2E" stroke-width="1.5"/>
+
+  <line x1="150" y1="116" x2="150" y2="478" stroke="#7A4F0B" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="142" y1="116" x2="158" y2="116" stroke="#7A4F0B" stroke-width="1.25"/>
+  <line x1="142" y1="282" x2="158" y2="282" stroke="#7A4F0B" stroke-width="1.25"/>
+  <line x1="142" y1="478" x2="158" y2="478" stroke="#7A4F0B" stroke-width="1.25"/>
+
+  <text x="400" y="528" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#1A221E" letter-spacing="0.5">Sketsa Elevasi Sementara: Masjid As-Salman SMKN 2 Garut</text>
+  <text x="400" y="549" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#4A5650">Siap diganti foto atau gambar render resmi melalui Panel Panitia</text>
+</svg>
